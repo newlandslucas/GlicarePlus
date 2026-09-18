@@ -3,13 +3,13 @@ name: Glicare Plus CI
 on:
   push:
     branches:
-      - main
-      - develop
+      - master
 
   pull_request:
     branches:
       - master
-      - develop
+
+  workflow_dispatch:
 
 jobs:
   quality-check:
