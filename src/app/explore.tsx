@@ -1,19 +1,19 @@
-import React, { useState, useMemo } from 'react';
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useDiabetes } from '@/context/diabetes-context';
+import { useTheme } from '@/hooks/use-theme';
+import { FoodItem } from '@/types/diabetes';
+import { useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
   ScrollView,
   StyleSheet,
   TextInput,
   TouchableOpacity,
   View,
-  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { useDiabetes } from '@/context/diabetes-context';
-import { FoodItem } from '@/types/diabetes';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
 
 const CATEGORIES = [
   'Todas',
