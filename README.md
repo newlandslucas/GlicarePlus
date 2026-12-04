@@ -1,56 +1,40 @@
-# Welcome to your Expo app 👋
+# Glicare+
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo multiplataforma (iOS, Android e Web) para apoio ao controle do diabetes.
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- Registro de glicemia com classificação automática (hipoglicemia, normal, atenção e hiperglicemia)
+- Histórico com gráfico e filtros de 7, 30 e 90 dias
+- Contagem de carboidratos com base de alimentos (SBD / TACO)
+- Perfil do paciente com metas personalizadas
+- Guia para recém-diagnosticados
+- Relatório estatístico enviado por e-mail ao médico
 
-   ```bash
-   npm install
-   ```
+**Tecnologias:** React Native 0.86, Expo SDK 57, Expo Router, TypeScript
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Como executar
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Qualidade
 
-### Other setup steps
+| Comando | O que faz |
+|---|---|
+| `npm test` | Executa os testes automatizados (Jest) |
+| `npm run test:ci` | Testes com relatório de cobertura (usado no CI) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Verificação de tipos TypeScript |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+O pipeline de integração contínua roda lint, typecheck, testes e build a cada push e pull request em `main` e `develop` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-## Learn more
+## Documentação
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Cenários de teste](docs/CENARIOS_DE_TESTE.md)
+- [Integração Contínua (CI)](docs/CI.md)
+- [Observabilidade aplicada ao Glicare+](docs/OBSERVABILIDADE.md)
+- [Entrega por e-mail (checklist e modelo)](docs/ENTREGA_EMAIL.md)
+- Apresentação: `docs/Apresentacao_GlicarePlus_2a_Avaliacao.pptx`
