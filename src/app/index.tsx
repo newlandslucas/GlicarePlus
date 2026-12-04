@@ -1,17 +1,10 @@
-import { useState, useMemo } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { AddGlucoseBottomSheet } from '@/components/add-glucose-bottomsheet';
+import { GlucoseChart } from '@/components/glucose-chart';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { GlucoseChart } from '@/components/glucose-chart';
-import { AddGlucoseBottomSheet } from '@/components/add-glucose-bottomsheet';
+import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useDiabetes } from '@/context/diabetes-context';
+import { useTheme } from '@/hooks/use-theme';
 import {
   MeasurementContext,
   TimeFilter,
@@ -19,8 +12,15 @@ import {
   getGlucoseStatus,
   getGlucoseStatusColor,
 } from '@/types/diabetes';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -71,13 +71,16 @@ export default function HomeScreen() {
               </ThemedText>
             </View>
 
-            <TouchableOpacity
-              onPress={() => router.push('/history')}
-              style={styles.historyShortcutBadge}>
-              <ThemedText type="smallBold" style={{ color: '#3b82f6', fontSize: 13 }}>
-                Ver Histórico ➔
-              </ThemedText>
-            </TouchableOpacity>
+            <View style={styles.headerRightActions}>
+
+              <TouchableOpacity
+                onPress={() => router.push('/profile')}
+                style={styles.profileAvatarTop}>
+                <ThemedText style={styles.profileAvatarTopText}>
+                  👤
+                </ThemedText>
+              </TouchableOpacity>
+            </View>
           </View>
 
           {/* Botão Principal de Registrar Glicemia informando o último valor registrado */}
@@ -241,11 +244,27 @@ const styles = StyleSheet.create({
     color: '#3b82f6',
     fontWeight: '800',
   },
-  historyShortcutBadge: {
-    backgroundColor: 'rgba(59, 130, 246, 0.12)',
-    paddingVertical: 8,
+  headerRightActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  guideTopBadge: {
+    backgroundColor: '#3b82f6',
+    paddingVertical: 7,
     paddingHorizontal: 12,
     borderRadius: 14,
+  },
+  profileAvatarTop: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(150, 150, 150, 0.15)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  profileAvatarTopText: {
+    fontSize: 18,
   },
   mainRegisterButton: {
     backgroundColor: '#3b82f6',

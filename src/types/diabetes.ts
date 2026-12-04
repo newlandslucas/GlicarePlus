@@ -22,6 +22,19 @@ export interface FoodItem {
   glycemicIndex?: 'Baixo' | 'Médio' | 'Alto';
 }
 
+export interface UserProfile {
+  name: string;
+  diabetesType: 'Tipo 1' | 'Tipo 2' | 'LADA' | 'MODY' | 'Gestacional' | 'Pré-diabetes';
+  diagnosisYear?: string;
+  lastHba1cValue?: number; // Ex: 6.8%
+  lastHba1cDate?: string; // ISO Date ou string formatada YYYY-MM-DD
+  targetMin: number; // Ex: 70
+  targetMax: number; // Ex: 140
+  doctorName?: string;
+  doctorEmail?: string;
+  insulinTherapy?: string; // Ex: "Múltiplas doses (NPH/Lantus + Rápida/Humalog)" ou "Bomba de Insulina"
+}
+
 export function getGlucoseStatus(value: number): GlucoseStatus {
   if (value < 70) return 'low';
   if (value <= 99) return 'normal';
